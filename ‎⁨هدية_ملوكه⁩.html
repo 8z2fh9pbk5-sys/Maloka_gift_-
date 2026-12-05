@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هدية ملوكه</title>
+  <!-- خطوط عربية واضحة وأنيقة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ضبط التخطيط العام وضمان استقرار العرض على جميع الشاشات */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, #fff1f6 0%, #ffd6e6 50%, #fbcfe8 100%);
+      color: #4c0519;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      position: relative;
+    }
+
+    /* ضمان بقاء الكلام أفقياً متصلاً دون تقطيع في أعمدة أو أحرف */
+    p, span, div, h1, h2, h3, label, button, textarea, input {
+      white-space: normal;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    /* حركة القلوب الهادئة في الخلفية */
+    @keyframes floatAmbient {
+      0% {
+        transform: translateY(105vh) scale(0.75) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.65;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(-14vh) scale(1.12) rotate(20deg);
+        opacity: 0;
+      }
+    }
+
+    .ambient-heart {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+      animation: floatAmbient linear infinite;
+    }
+
+    /* نبض القلب الوردي */
+    @keyframes pulseHeart {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 10px 26px rgba(244, 63, 94, 0.28);
+      }
+      50% {
+        transform: scale(1.06);
+        box-shadow: 0 14px 32px rgba(236, 72, 153, 0.38);
+      }
+    }
+
+    .pink-heart-badge {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fb7185 0%, #ec4899 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      animation: pulseHeart 2.7s ease-in-out infinite;
+    }
+
+    /* اهتزاز خفيف عند خطأ كلمة السر */
+    @keyframes shakeCard {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .shake-now {
+      animation: shakeCard 0.4s ease;
+    }
+
+    /* ظهور ناعم للبطاقة */
+    @keyframes revealSmooth {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .reveal-now {
+      animation: revealSmooth 0.45s ease forwards;
+    }
+
+    .page-shell {
+      width: 100%;
+      max-width: 700px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .glass-card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 28px;
+      padding: 26px 20px;
+      box-shadow: 0 22px 54px rgba(190, 24, 93, 0.16);
+    }
+
+    @media (min-width: 640px) {
+      .glass-card {
+        padding: 36px 34px;
+      }
+    }
+
+    .is-hidden {
+      display: none;
+    }
+
+    .pw-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px solid #fbcfe8;
+      background: #ffffff;
+      color: #4c0519;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pw-input:focus {
+      border-color: #f43f5e;
+      box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.15);
+    }
+
+    .error-msg {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: #ffe4e6;
+      border: 1px solid #fda4af;
+      color: #b91c1c;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .btn-unlock {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(90deg, #f43f5e 0%, #ec4899 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(244, 63, 94, 0.32);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-unlock:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(244, 63, 94, 0.38);
+    }
+
+    .btn-unlock:active {
+      transform: scale(0.98);
+    }
+
+    /* شريط الموسيقى الرومانسية الداخلية */
+    .music-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fff5f8;
+      border: 1px solid #fbcfe8;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+    }
+
+    .btn-music-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(90deg, #e11d48 0%, #db2777 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.25);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-music-toggle:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    .music-state-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: #9d174d;
+    }
+
+    /* صندوق الرسالة المتصلة */
+    .letter-box {
+      width: 100%;
+      background: #fff9fb;
+      border: 1px solid #fbcfe8;
+      border-radius: 22px;
+      padding: 20px 18px;
+      text-align: right;
+    }
+
+    @media (min-width: 640px) {
+      .letter-box {
+        padding: 26px 28px;
+      }
+    }
+
+    .letter-flow {
+      margin: 0;
+      font-size: 16.5px;
+      line-height: 2.08;
+      font-weight: 600;
+      color: #3b0712;
+    }
+
+    .poetry-highlight {
+      color: #be123c;
+      font-weight: 800;
+    }
+
+    .edit-area {
+      width: 100%;
+      min-height: 190px;
+      padding: 14px;
+      border-radius: 16px;
+      border: 2px solid #f9a8d4;
+      background: #ffffff;
+      color: #3b0712;
+      font-family: inherit;
+      font-size: 15.5px;
+      line-height: 1.95;
+      font-weight: 600;
+      resize: vertical;
+      outline: none;
+    }
+
+    .edit-area:focus {
+      border-color: #f43f5e;
+    }
+
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 22px;
+    }
+
+    .btn-secondary-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: 1px solid #f9a8d4;
+      background: #fff5f8;
+      color: #9d174d;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary-soft:hover {
+      background: #ffe4ec;
+      transform: translateY(-1px);
+    }
+
+    .btn-send-hearts {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(90deg, #f43f5e 0%, #ec4899 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(244, 63, 94, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-send-hearts:hover {
+      transform: translateY(-1px);
+    }
+
+    /* القلوب المتطايرة عند إرسال القلوب */
+    @keyframes riseAndFade {
+      0% {
+        transform: translate(0, 0) scale(0.5);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--move-x), var(--move-y)) scale(1.25);
+        opacity: 0;
+      }
+    }
+
+    .spawned-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      user-select: none;
+      animation: riseAndFade 1.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- طبقة القلوب الهادئة في الخلفية -->
+  <div id="ambient-layer" aria-hidden="true"></div>
+
+  <div class="page-shell">
+
+    <!-- ==================== شاشة القفل ==================== -->
+    <section id="lock-screen" class="glass-card reveal-now" aria-label="شاشة القفل">
+      <div class="pink-heart-badge" aria-hidden="true">💗</div>
+
+      <h1 style="margin: 0 0 8px; font-size: 28px; font-weight: 800; text-align: center; color: #881337;">
+        هدية ملوكه
+      </h1>
+      <p style="margin: 0 0 22px; font-size: 15.5px; font-weight: 600; text-align: center; color: #9f1239; line-height: 1.75;">
+        رسالة خاصة جداً ليكِ.. اكتب كلمة السر لفتح المفاجأة ✨
+      </p>
+
+      <form id="unlock-form" novalidate>
+        <label for="password-input" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #9d174d; text-align: right;">
+          كلمة السر
+        </label>
+        <input
+          id="password-input"
+          type="text"
+          class="pw-input"
+          placeholder="اكتب كلمة السر هنا..."
+          autocomplete="off"
+        />
+
+        <div id="error-message" class="error-msg is-hidden" role="alert">
+          كلمة السر غير صحيحة، حاول مرة أخرى 💔
+        </div>
+
+        <div style="margin-top: 16px;">
+          <button type="submit" id="unlock-btn" class="btn-unlock">
+            فتح
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== شاشة الرسالة ==================== -->
+    <section id="message-screen" class="glass-card is-hidden" aria-label="شاشة الرسالة">
+
+      <!-- زر القفل أعلى اليمين -->
+      <div style="display: flex; justify-content: flex-start; margin-bottom: 12px;">
+        <button type="button" id="lock-btn" class="btn-secondary-soft" title="قفل الصفحة وإيقاف الموسيقى">
+          🔒 قفل
+        </button>
+      </div>
+
+      <!-- إبراز الاسمين: ملوكه وأم ياسين -->
+      <div style="text-align: center; margin-bottom: 20px;">
+        <div style="font-size: 36px; margin-bottom: 6px;" aria-hidden="true">💖</div>
+        <h2 style="margin: 0; font-size: 36px; font-weight: 800; color: #be123c; line-height: 1.25;">
+          ملوكه
+        </h2>
+        <div style="margin-top: 4px; font-size: 17.5px; font-weight: 800; color: #9d174d;">
+          أم ياسين ✨
+        </div>
+      </div>
+
+      <!-- مشغل الموسيقى الرومانسية الداخلية -->
+      <div class="music-panel" aria-label="التحكم بالموسيقى الرومانسية">
+        <button type="button" id="music-toggle-btn" class="btn-music-toggle">
+          <span id="music-btn-icon">⏸️</span>
+          <span>تشغيل / إيقاف الموسيقى الرومانسية</span>
+        </button>
+        <span id="music-state-text" class="music-state-text">الموسيقى الرومانسية تعمل الآن 🎶</span>
+      </div>
+
+      <!-- عرض الرسالة والأبيات الغزلية بانسياب طبيعي متصل -->
+      <div class="letter-box">
+        <div id="letter-view">
+          <p id="letter-text" class="letter-flow">
+            <span>وجودك في حياتي احلى حاجه ونتي خليتيني أتعلم كتير وخليتيني افهم الحب كلو بس بقيتي تزهقي مني بقيتي تعملي حجات مش راضي بيها مع اني لسه بحبك وهفضل احبك مهما بعدت حتى تعرفي لو اي حصل أنا لسه بحب أنا هبعد عشان بحبك مش عاوز صورتك تتشوه قدامي ياريت تغيري من نفسك وتحاولي عشان لاني بحبك يا بنتي او يا ام ياسين. </span>
+            <span class="poetry-highlight">يا ملوكه يا نور العين ويا نبض القلب، عيونكِ سحرٌ يأسرني ووجودكِ أمانٌ يجمعني، مهما طال البعد بيننا ستبقين في قلبي أجمل حكاية؛ فما غيابُ محبّةٍ، بل خوفُ جرحٍ في هواكِ يصيبُ، ولو غبتُ بجسدي فذكراكِ في كل نبضةٍ تطيبُ، يا أم ياسين يا أغلى من كل شيء، تمنيت لو تبقى صورتكِ نقيةً دائماً في عيني، فحاولي من أجل حبنا الذي لا ينتهي.</span>
+          </p>
+        </div>
+
+        <!-- وضع تعديل الرسالة -->
+        <div id="letter-editor" class="is-hidden">
+          <label for="letter-textarea" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #9d174d;">
+            تعديل نص الرسالة:
+          </label>
+          <textarea id="letter-textarea" class="edit-area"></textarea>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 12px;">
+            <button type="button" id="cancel-letter-btn" class="btn-secondary-soft">إلغاء</button>
+            <button type="button" id="save-letter-btn" class="btn-send-hearts">حفظ الرسالة ✓</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- أزرار التفاعل أسفل الرسالة -->
+      <div class="actions-bar">
+        <button type="button" id="edit-letter-btn" class="btn-secondary-soft">
+          ✏️ تعديل الرسالة
+        </button>
+        <button type="button" id="send-hearts-btn" class="btn-send-hearts">
+          💞 ابعت قلوب لـ ملوكه
+        </button>
+      </div>
+
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. مؤلف الموسيقى الرومانسية الداخلية (Web Audio API)
+      // أربيجيو رومانسي ناعم بتدرج وتري دافئ وموجات sine و triangle مع غلاف صوتي هادئ
+      // =========================================================================
+      const romanticMusicEngine = {
+        ctx: null,
+        timerId: null,
+        isPlaying: false,
+        noteIndex: 0,
+
+        // تتابع أربيجيو رومانسي هادئ (Fmaj7 -> Am7 -> Bbmaj7 -> C6)
+        sequence: [
+          { freq: 349.23, dur: 0.55, gap: 90 },  // F4
+          { freq: 440.00, dur: 0.55, gap: 90 },  // A4
+          { freq: 523.25, dur: 0.55, gap: 90 },  // C5
+          { freq: 659.25, dur: 0.70, gap: 130 }, // E5
+
+          { freq: 329.63, dur: 0.55, gap: 90 },  // E4
+          { freq: 392.00, dur: 0.55, gap: 90 },  // G4
+          { freq: 493.88, dur: 0.55, gap: 90 },  // B4
+          { freq: 587.33, dur: 0.70, gap: 130 }, // D5
+
+          { freq: 293.66, dur: 0.55, gap: 90 },  // D4
+          { freq: 349.23, dur: 0.55, gap: 90 },  // F4
+          { freq: 440.00, dur: 0.55, gap: 90 },  // A4
+          { freq: 523.25, dur: 0.70, gap: 130 }, // C5
+
+          { freq: 261.63, dur: 0.55, gap: 90 },  // C4
+          { freq: 329.63, dur: 0.55, gap: 90 },  // E4
+          { freq: 392.00, dur: 0.55, gap: 90 },  // G4
+          { freq: 440.00, dur: 0.75, gap: 150 }  // A4
+        ],
+
+        getContext() {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          if (!this.ctx) {
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(function () {});
+          }
+          return this.ctx;
+        },
+
+        playArpeggioStep(step) {
+          const ctx = this.getContext();
+          if (!ctx || !this.isPlaying) return;
+
+          try {
+            const now = ctx.currentTime;
+            const mainOsc = ctx.createOscillator();
+            const warmOsc = ctx.createOscillator();
+            const warmGain = ctx.createGain();
+            const envGain = ctx.createGain();
+
+            // موجة رئيسية ناعمة
+            mainOsc.type = 'sine';
+            mainOsc.frequency.setValueAtTime(step.freq, now);
+
+            // موجة توافقية دافئة (أوكتاف منخفض ناعم)
+            warmOsc.type = 'triangle';
+            warmOsc.frequency.setValueAtTime(step.freq * 0.5, now);
+            warmGain.gain.setValueAtTime(0.035, now);
+
+            // غلاف صوتي هادئ (Attack بطيء نسبياً وRelease سلس بدون نقرات)
+            envGain.gain.setValueAtTime(0.0001, now);
+            envGain.gain.linearRampToValueAtTime(0.085, now + 0.12);
+            envGain.gain.exponentialRampToValueAtTime(0.0001, now + step.dur);
+
+            mainOsc.connect(envGain);
+            warmOsc.connect(warmGain);
+            warmGain.connect(envGain);
+            envGain.connect(ctx.destination);
+
+            mainOsc.start(now);
+            warmOsc.start(now);
+            mainOsc.stop(now + step.dur + 0.04);
+            warmOsc.stop(now + step.dur + 0.04);
+          } catch (err) {
+            // تجاهل أي استثناء صوتي مؤقت
+          }
+        },
+
+        tick() {
+          if (!this.isPlaying) return;
+          const step = this.sequence[this.noteIndex % this.sequence.length];
+          this.playArpeggioStep(step);
+          this.noteIndex = (this.noteIndex + 1) % this.sequence.length;
+
+          const delayMs = Math.round(step.dur * 1000) + step.gap;
+          this.timerId = window.setTimeout(() => {
+            this.tick();
+          }, delayMs);
+        },
+
+        start() {
+          this.stop();
+          this.isPlaying = true;
+          this.noteIndex = 0;
+          this.getContext();
+          this.tick();
+        },
+
+        stop() {
+          this.isPlaying = false;
+          if (this.timerId !== null) {
+            clearTimeout(this.timerId);
+            this.timerId = null;
+          }
+        }
+      };
+
+      // =========================================================================
+      // 2. دوال مساعدة للتحقق من كلمة السر والرسوم المتحركة للقلوب
+      // =========================================================================
+      function normalizeSecret(val) {
+        if (typeof val !== 'string') return '';
+        return val.trim().replace(/\s+/g, ' ');
+      }
+
+      function initAmbientHearts() {
+        const layer = document.getElementById('ambient-layer');
+        if (!layer) return;
+
+        const symbols = ['💗', '💖', '💕', '🌸'];
+        for (let i = 0; i < 12; i++) {
+          const el = document.createElement('span');
+          el.className = 'ambient-heart';
+          el.textContent = symbols[i % symbols.length];
+          el.style.left = ((i * 8.4) % 94) + '%';
+          el.style.fontSize = (16 + (i % 4) * 4) + 'px';
+          el.style.animationDuration = (9.5 + (i % 5) * 2) + 's';
+          el.style.animationDelay = ((i * 1.15) % 7) + 's';
+          layer.appendChild(el);
+        }
+      }
+
+      function spawnFloatingHearts(count) {
+        const heartIcons = ['💖', '💗', '💞', '💕', '🌸'];
+        const total = count || 22;
+
+        for (let i = 0; i < total; i++) {
+          const heart = document.createElement('span');
+          heart.className = 'spawned-heart';
+          heart.textContent = heartIcons[i % heartIcons.length];
+
+          const startX = window.innerWidth * (0.15 + Math.random() * 0.7);
+          const startY = window.innerHeight * (0.45 + Math.random() * 0.3);
+          const moveX = ((Math.random() - 0.5) * 240).toFixed(0) + 'px';
+          const moveY = (-100 - Math.random() * 200).toFixed(0) + 'px';
+
+          heart.style.left = startX + 'px';
+          heart.style.top = startY + 'px';
+          heart.style.fontSize = (20 + Math.floor(Math.random() * 14)) + 'px';
+          heart.style.setProperty('--move-x', moveX);
+          heart.style.setProperty('--move-y', moveY);
+
+          document.body.appendChild(heart);
+          setTimeout(function () {
+            if (heart && heart.parentNode) {
+              heart.parentNode.removeChild(heart);
+            }
+          }, 1350);
+        }
+      }
+
+      // =========================================================================
+      // 3. ربط الأحداث وإدارة شاشات القفل والرسالة والموسيقى والتعديل
+      // =========================================================================
+      document.addEventListener('DOMContentLoaded', function () {
+        initAmbientHearts();
+
+        const REQUIRED_PASSWORD = 'ماما';
+        const STORAGE_KEY = 'maloka_om_yassin_romantic_letter_v1';
+
+        const lockScreen = document.getElementById('lock-screen');
+        const messageScreen = document.getElementById('message-screen');
+        const unlockForm = document.getElementById('unlock-form');
+        const passwordInput = document.getElementById('password-input');
+        const errorMessage = document.getElementById('error-message');
+        const lockBtn = document.getElementById('lock-btn');
+
+        const musicToggleBtn = document.getElementById('music-toggle-btn');
+        const musicBtnIcon = document.getElementById('music-btn-icon');
+        const musicStateText = document.getElementById('music-state-text');
+
+        const letterView = document.getElementById('letter-view');
+        const letterEditor = document.getElementById('letter-editor');
+        const letterText = document.getElementById('letter-text');
+        const letterTextarea = document.getElementById('letter-textarea');
+
+        const editLetterBtn = document.getElementById('edit-letter-btn');
+        const saveLetterBtn = document.getElementById('save-letter-btn');
+        const cancelLetterBtn = document.getElementById('cancel-letter-btn');
+        const sendHeartsBtn = document.getElementById('send-hearts-btn');
+
+        function updateMusicStatusUI() {
+          if (romanticMusicEngine.isPlaying) {
+            if (musicBtnIcon) musicBtnIcon.textContent = '⏸️';
+            if (musicStateText) musicStateText.textContent = 'الموسيقى الرومانسية تعمل الآن 🎶';
+          } else {
+            if (musicBtnIcon) musicBtnIcon.textContent = '▶️';
+            if (musicStateText) musicStateText.textContent = 'الموسيقى الرومانسية متوقفة مؤقتاً';
+          }
+        }
+
+        // استرجاع أي تعديل سابق محفوظ في المتصفح
+        try {
+          const savedText = localStorage.getItem(STORAGE_KEY);
+          if (savedText && savedText.trim().length > 0 && letterText) {
+            letterText.textContent = savedText;
+          }
+        } catch (e) {
+          // تجاهل أخطاء التخزين المحلي
+        }
+
+        // فتح الرسالة عند إدخال كلمة السر "ماما"
+        if (unlockForm) {
+          unlockForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const attempt = normalizeSecret(passwordInput ? passwordInput.value : '');
+
+            if (attempt === REQUIRED_PASSWORD) {
+              if (errorMessage) errorMessage.classList.add('is-hidden');
+              if (lockScreen) lockScreen.classList.add('is-hidden');
+              if (messageScreen) {
+                messageScreen.classList.remove('is-hidden');
+                messageScreen.classList.remove('reveal-now');
+                void messageScreen.offsetWidth;
+                messageScreen.classList.add('reveal-now');
+              }
+
+              // بدء الموسيقى الرومانسية الداخلية تلقائياً دون فتح أي موقع خارجي
+              romanticMusicEngine.start();
+              updateMusicStatusUI();
+              spawnFloatingHearts(20);
+            } else {
+              if (errorMessage) errorMessage.classList.remove('is-hidden');
+              if (lockScreen) {
+                lockScreen.classList.remove('shake-now');
+                void lockScreen.offsetWidth;
+                lockScreen.classList.add('shake-now');
+              }
+              if (passwordInput) {
+                passwordInput.focus();
+                passwordInput.select();
+              }
+            }
+          });
+        }
+
+        // زر تشغيل / إيقاف الموسيقى الرومانسية
+        if (musicToggleBtn) {
+          musicToggleBtn.addEventListener('click', function () {
+            if (romanticMusicEngine.isPlaying) {
+              romanticMusicEngine.stop();
+            } else {
+              romanticMusicEngine.start();
+            }
+            updateMusicStatusUI();
+          });
+        }
+
+        // زر القفل: يوقف الموسيقى ويعيد شاشة القفل
+        if (lockBtn) {
+          lockBtn.addEventListener('click', function () {
+            romanticMusicEngine.stop();
+            updateMusicStatusUI();
+
+            if (letterEditor) letterEditor.classList.add('is-hidden');
+            if (letterView) letterView.classList.remove('is-hidden');
+            if (editLetterBtn) editLetterBtn.style.display = '';
+            if (passwordInput) passwordInput.value = '';
+            if (errorMessage) errorMessage.classList.add('is-hidden');
+            if (messageScreen) messageScreen.classList.add('is-hidden');
+            if (lockScreen) {
+              lockScreen.classList.remove('is-hidden');
+              lockScreen.classList.remove('reveal-now');
+              void lockScreen.offsetWidth;
+              lockScreen.classList.add('reveal-now');
+            }
+          });
+        }
+
+        // فتح وضع تعديل الرسالة
+        if (editLetterBtn) {
+          editLetterBtn.addEventListener('click', function () {
+            if (!letterText || !letterTextarea) return;
+            letterTextarea.value = letterText.innerText.trim();
+            if (letterView) letterView.classList.add('is-hidden');
+            if (letterEditor) letterEditor.classList.remove('is-hidden');
+            editLetterBtn.style.display = 'none';
+            letterTextarea.focus();
+          });
+        }
+
+        // إلغاء التعديل
+        if (cancelLetterBtn) {
+          cancelLetterBtn.addEventListener('click', function () {
+            if (letterEditor) letterEditor.classList.add('is-hidden');
+            if (letterView) letterView.classList.remove('is-hidden');
+            if (editLetterBtn) editLetterBtn.style.display = '';
+          });
+        }
+
+        // حفظ التعديل
+        if (saveLetterBtn) {
+          saveLetterBtn.addEventListener('click', function () {
+            if (!letterTextarea || !letterText) return;
+            const edited = letterTextarea.value.trim();
+            if (edited.length > 0) {
+              letterText.textContent = edited;
+              try {
+                localStorage.setItem(STORAGE_KEY, edited);
+              } catch (e) {
+                // تجاهل أخطاء التخزين المحلي
+              }
+            }
+            if (letterEditor) letterEditor.classList.add('is-hidden');
+            if (letterView) letterView.classList.remove('is-hidden');
+            if (editLetterBtn) editLetterBtn.style.display = '';
+            spawnFloatingHearts(14);
+          });
+        }
+
+        // زر إرسال القلوب
+        if (sendHeartsBtn) {
+          sendHeartsBtn.addEventListener('click', function () {
+            spawnFloatingHearts(24);
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
